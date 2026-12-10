@@ -4,11 +4,11 @@ import re
 from typing import Any
 
 def analyze_script(script: str) -> dict[str, Any]:
-    text = re.sub(r"\\s+", " ", script).strip()
+    text = re.sub(r"\s+", " ", script).strip()
     if not text:
         raise ValueError("Script cannot be empty.")
-    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\\s+", text) if s.strip()]
-    words = re.findall(r"\\b[\\w'-]+\\b", text)
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+    words = re.findall(r"\b[\w'-]+\b", text)
     return {
         "word_count": len(words),
         "sentence_count": len(sentences),
