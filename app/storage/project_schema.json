@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Thinkora AI Project",
+  "type": "object",
+  "required": ["name", "format", "script", "scenes"],
+  "properties": {
+    "thinkora_version": {"type": "integer", "minimum": 1},
+    "name": {"type": "string", "minLength": 1},
+    "format": {"enum": ["9:16", "16:9"]},
+    "script": {"type": "string"},
+    "analysis": {"type": "object"},
+    "scenes": {"type": "array", "items": {"type": "object"}}
+  }
+}
