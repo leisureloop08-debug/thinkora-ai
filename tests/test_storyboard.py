@@ -3,7 +3,7 @@ from app.storyboard.generator import generate_storyboard
 
 def test_analyzer_counts_words_and_sentences():
     result = analyze_script("A robot wakes up. It opens a door!")
-    assert result["word_count"] == 9
+    assert result["word_count"] == 8
     assert result["sentence_count"] == 2
 
 def test_storyboard_creates_one_scene_per_sentence():
