@@ -1,84 +1,51 @@
 # Thinkora AI — 3D Animated Video Studio
 
-Thinkora AI is a local-first creative studio for producing cinematic, 3D animated storytelling videos from scripts. Its planned workflow combines script analysis, storyboards, reusable 3D assets, Blender-based scene generation, narration, sound design, subtitles, and final video assembly.
+Thinkora AI is a local-first studio for creating original cinematic 3D animated storytelling videos. The intended workflow is script → storyboard → 3D scenes → character animation → narration and sound → editing → MP4 export.
 
-> The first release is a lightweight desktop foundation. Advanced generation features will be added in small, testable stages. This project does not promise high-end local rendering on low-memory hardware.
+This project aims to be a real production tool, not a generic prompt-to-video wrapper. Its visual direction is original cinematic 3D storytelling; it must not copy another creator's characters, branding, or specific videos.
 
-## Product principles
+## Current working foundation
 
-- **3D scenes first:** build scenes, characters, cameras, lighting, and animation rather than relying on generic prompt-to-video clips.
-- **Local-first:** keep project files and voice recordings on the user's device by default.
-- **Modular:** make external AI services optional adapters, not mandatory dependencies.
-- **Progressive hardware support:** begin with simple scenes and preview-quality renders, then support stronger GPUs and render servers later.
-- **Original creative identity:** use broad genre inspiration, not copied videos, characters, branding, or signature elements.
+- Windows desktop application built with PySide6.
+- Script input and offline sentence-level scene breakdown.
+- First-pass storyboard with narration, visual direction, camera suggestion and duration.
+- Save and reopen portable Thinkora project JSON files.
+- Modular integration boundaries for Blender, speech providers and FFmpeg.
+- Starter automated tests.
 
-## Planned pipeline
+The current storyboard generator is deliberately a lightweight heuristic. It is not yet a trained or connected AI model, and the app does not yet render complete videos.
 
-1. Script input and analysis
-2. Storyboard and shot planning
-3. Character, prop, and environment selection
-4. Procedural 3D scene construction in Blender
-5. Camera, lighting, and animation
-6. Narration, sound effects, and music
-7. Subtitle generation and timing
-8. FFmpeg-based editing and MP4 export
+## Quick start — Windows 11
 
-Both vertical (9:16) and horizontal (16:9) output are planned.
+1. Install Python 3.10+ and Git for Windows.
+2. Clone this repository.
+3. Open the repository folder in Terminal.
+4. Run the included run_windows.bat file.
+5. In the app, enter a project name and script, then select Generate scene breakdown.
+6. Review the storyboard and save the project.
 
-## Current status
+Detailed steps: docs/GETTING_STARTED_WINDOWS.md.
 
-**Milestone 0 — repository foundation.** The current code is only a desktop application shell. The generation pipeline is not implemented yet.
+## Product architecture
 
-## Requirements
+- Desktop experience: PySide6.
+- Project files: versioned JSON.
+- Script intelligence: replaceable local or remote model adapter.
+- 3D production: Blender automation and reusable original assets.
+- Audio: pluggable local TTS and consent-based voice cloning.
+- Editing: FFmpeg assembly, subtitles, sound design and export.
+- Future hosted product: accounts, project sync and GPU render workers.
 
-- Windows 11, macOS, or Linux
-- Python 3.11+
-- 8 GB RAM can run the starter UI; complex 3D work will need simplified assets and low preview settings
-- Blender and FFmpeg will be optional external tools in later milestones
+See docs/ARCHITECTURE.md and docs/ROADMAP.md.
 
-## Setup
+## Hardware expectations
 
-```bash
-python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# macOS/Linux:
-# source .venv/bin/activate
+The first milestone is designed to run on a Windows laptop with 8 GB RAM and integrated graphics. This is enough for the UI and storyboard stage. Heavy local video models and high-quality 3D rendering will require substantially stronger hardware or a remote GPU worker. Do not download large model weights until the lightweight application is verified.
 
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-python main.py
-```
+## Privacy and licensing
 
-## Project layout
+User scripts, voice recordings, generated media, model weights and secrets must not be committed. Voice cloning must only be used with the speaker's informed permission. Review model, asset, music and sound-effect licenses before commercial integration. No open-source license has been selected yet; see LICENSE-DECISION.md.
 
-```text
-app/
-  core/       application services and project models
-  ui/         desktop interface
-  engines/    future script, storyboard, 3D, voice, audio, and video engines
-tests/
-assets/        small, licensed source assets only
-docs/          architecture and development notes
-main.py
-```
+## Development
 
-## Privacy and repository hygiene
-
-Do not commit voice recordings, generated media, API keys, local project files, downloaded model weights, or large binary assets. These are excluded in `.gitignore`. Only use voice cloning with the speaker's explicit permission.
-
-## Roadmap
-
-- [x] Create the initial Python project foundation
-- [ ] Build and test the desktop shell
-- [ ] Add local project save/load
-- [ ] Add script-to-scene breakdown
-- [ ] Add Blender discovery and a tiny procedural test scene
-- [ ] Add narration and audio timeline
-- [ ] Add subtitle and FFmpeg export pipeline
-- [ ] Add reusable character and environment libraries
-- [ ] Evaluate optional local AI models and external provider adapters
-
-## License
-
-No open-source license has been selected yet. All rights reserved by default until a license is added.
+Install dependencies with pip install -r requirements.txt. Run tests with pytest. Keep tests independent of Blender, GPU hardware and network services wherever possible.
